@@ -74,33 +74,6 @@ docker compose down -v
 
 The next start is treated as a first run again.
 
-## Container image and CI
-
-[`.github/workflows/docker-publish.yml`](.github/workflows/docker-publish.yml) builds and publishes multi-architecture images (`linux/amd64`, `linux/arm64`) to:
-
-```text
-ghcr.io/loan-mgt/ugc-movie-poster
-```
-
-- Pushes to `main` or `master` publish `latest` and a branch tag.
-- Tags such as `v1.2.3` publish `1.2.3`, `1.2` and the full version tag.
-- Pull requests build the image without pushing it.
-
-Publish a tag with:
-
-```sh
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-If the package is private, log in before pulling:
-
-```sh
-echo "$GITHUB_TOKEN" | docker login ghcr.io -u <github-user> --password-stdin
-```
-
-The final image contains only the compiled musl binary and an empty `/data` directory; the `linux/amd64` image is about 2.2 MB. TLS roots are embedded through `webpki-roots`, and Docker provides `/etc/resolv.conf` and `/etc/hosts` for DNS.
-
 ## Development
 
 Requires Rust with Cargo.

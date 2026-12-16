@@ -1,16 +1,13 @@
 name: ugc-movie-poster
-
 services:
   watcher:
-    image: ${IMAGE_NAME:-ghcr.io/loan-mgt/ugc-movie-poster}:${IMAGE_TAG:-latest}
-    build:
-      context: .
+    image: ghcr.io/loan-mgt/ugc-movie-poster:latest
+    restart: unless-stopped
     env_file:
       - .env
-    restart: unless-stopped
     read_only: true
     volumes:
       - state:/data
-
 volumes:
-  state:
+  state: null
+networks: {}

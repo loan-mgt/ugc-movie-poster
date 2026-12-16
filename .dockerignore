@@ -1,0 +1,9 @@
+.git
+.github
+.env
+.gitignore
+.dockerignore
+data
+target
+README.md
+compose.yaml
